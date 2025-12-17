@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breath Nature</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#08110c;
+  --bg2:#0c1b13;
+  --card:#0f2419;
+  --glass:rgba(255,255,255,.08);
+  --green:#7CFF9B;
+  --green-soft:rgba(124,255,155,.25);
+  --text:#ecf8f1;
+  --muted:#9fb5a8;
+  --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:
+    radial-gradient(35% 35% at 80% 10%,rgba(124,255,155,.35),transparent 60%),
+    radial-gradient(30% 30% at 10% 40%,rgba(124,255,155,.15),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  color:var(--text);
+}
+.container{width:1200px;max-width:92%;margin:auto;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+
+/* HEADER */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px 0;
+}
+.logo{font-size:22px;font-weight:600;color:var(--green);}
+nav a{margin:0 18px;font-size:14px;color:var(--muted);}
+nav a:hover{color:var(--text);}
+.btn{
+  padding:10px 22px;border-radius:30px;
+  background:linear-gradient(135deg,var(--green),#c8ffe0);
+  color:#04331a;font-size:14px;font-weight:500;display: flex;
+  width: 130px;
+}
+
+/* HERO */
+.hero{
+  margin-top:40px;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;
+}
+.hero h1{font-size:50px;line-height:1.15;margin-bottom:18px;}
+.hero p{max-width:520px;font-size:15px;color:var(--muted);margin-bottom:28px;}
+
+.hero-boxes{display:flex;gap:16px;margin-bottom:30px;}
+.hero-box{
+  background:var(--glass);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:18px;padding:16px 18px;
+}
+.hero-box strong{display:block;color:var(--green);font-size:18px;}
+
+.hero-actions{display:flex;gap:14px;}
+.btn-outline{background:transparent;border:1px solid var(--green-soft);}
+
+.hero-card{
+  position:relative;
+  background:linear-gradient(180deg,#153425,#0c1c14);
+  border-radius:36px;
+  padding:34px;
+}
+.hero-card::before{
+  content:"";position:absolute;inset:-40px;
+  background:radial-gradient(50% 50% at 70% 10%,rgba(124,255,155,.45),transparent 60%);
+}
+
+/* FLOAT CARDS */
+.float-cards{
+  margin-top:50px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+}
+.float{
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--radius);
+  padding:26px;
+}
+.float i{font-size:22px;color:var(--green);margin-bottom:12px;}
+.float p{font-size:14px;color:var(--muted);}
+
+/* PRODUCTS */
+.section{margin-top:90px;}
+.section h2{font-size:32px;margin-bottom:30px;}
+.products{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:26px;
+}
+.product{
+  position:relative;
+  background:linear-gradient(180deg,#143425,#0c1c14);
+  border-radius:28px;padding:24px;text-align:center;
+}
+.product::before{
+  content:"";position:absolute;top:-40px;left:-40px;right:-40px;height:120px;
+  background:radial-gradient(50% 50% at 50% 0%,rgba(124,255,155,.35),transparent 60%);
+}
+.product img{height:180px;object-fit:contain;margin-bottom:18px;}
+.product h4{font-size:15px;margin-bottom:6px;}
+.price{color:var(--green);}
+
+
+@media (max-width: 600px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .product {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .product img {
+    margin: 0 auto 16px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* REVIEWS */
+.reviews{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+}
+.review{
+  background:var(--glass);
+  backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:30px;padding:28px;
+}
+
+.review-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.avatar{width:46px;height:46px;border-radius:50%;background:#2f6b4d;}
+.avatar img{
+    border-radius: 50%;
+}
+.review p{font-size:14px;color:var(--muted);line-height:1.7;}
+.stars{color:var(--green);margin-top:12px;}
+
+/* DEAL */
+.deal{
+  margin-top:100px;
+  background:linear-gradient(180deg,#1b3f2c,#0c1c14);
+  border-radius:40px;padding:52px;
+  display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;
+}
+
+/* FOOTER */
+footer{margin-top:110px;padding:50px 0;border-top:1px solid #1e3a2b;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;}
+footer p,footer a{font-size:14px;color:var(--muted);}
+
+
+@media(max-width:900px){
+  .hero,.deal{grid-template-columns:1fr;}
+  .products{grid-template-columns:repeat(2,1fr);}  
+  .float-cards,.reviews{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:500px){
+  header{flex-direction:column;gap:16px;}
+  .products{grid-template-columns:1fr;}
+}
+
+.footer-credit{
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-credit strong{
+  color: var(--green);
+  font-weight: 500;
+}
+
+
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">Breath Nature</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Plants</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+  <a class="btn">Shop Now</a>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Breath Nature<br>Feel The Freshness</h1>
+    <p>Premium indoor plants that transform your space into a calm, green and healthy environment.</p>
+
+    <div class="hero-boxes">
+      <div class="hero-box"><strong>1200+</strong>Happy Clients</div>
+      <div class="hero-box"><strong>300+</strong>Plants</div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn">Explore</a>
+      <a class="btn btn-outline">Learn More</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <img src="images/zxcv.png">
+  </div>
+</section>
+
+<section class="float-cards">
+  <div class="float"><i class="fa-solid fa-leaf"></i><p>Natural & Organic Plants</p></div>
+  <div class="float"><i class="fa-solid fa-truck"></i><p>Fast & Safe Delivery</p></div>
+  <div class="float"><i class="fa-solid fa-seedling"></i><p>Eco Friendly Care</p></div>
+</section>
+
+<section class="section">
+  <h2>Our Top Selling</h2>
+  <div class="products">
+    <div class="product"><img src="images/zxcv.png"><h4>Monstera</h4><div class="price">$35</div></div>
+    <div class="product"><img src="images/zxcv.png"><h4>Snake Plant</h4><div class="price">$25</div></div>
+    <div class="product"><img src="images/zxcv.png"><h4>Aloe Vera</h4><div class="price">$18</div></div>
+    <div class="product"><img src="images/zxcv.png"><h4>Peace Lily</h4><div class="price">$30</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Customer Review</h2>
+  <div class="reviews">
+    <div class="review"><div class="review-head">
+        <div class="avatar"><img src="images/ababab.jpeg" alt=""></div><strong>Sarah</strong></div><p>Plants quality is amazing. My house looks alive now.</p><div class="stars">★★★★★</div></div>
+    <div class="review"><div class="review-head"><div class="avatar"> <img src="images/ababab.jpeg" alt=""></div><strong>Ahmed</strong></div><p>Very premium packaging and fast delivery.</p><div class="stars">★★★★★</div></div>
+    <div class="review"><div class="review-head"><div class="avatar"> <img src="images/ababab.jpeg" alt=""></div><strong>John</strong></div><p>Best place to buy indoor plants.</p><div class="stars">★★★★★</div></div>
+  </div>
+</section>
+
+<section class="deal">
+  <div>
+    <h2>Our Best Deal</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Atque maiores eius architecto suscipit beatae, eum facilis perferendis quis voluptas saepe at voluptate dolorum dolor repudiandae, placeat temporibus nulla. Inventore, animi blanditiis. Cum earum nam suscipit ipsum eligendi quo amet, qui distinctio, itaque sapiente laborum fuga. Beatae fugit eligendi itaque sequi odio magnam eaque praesentium sit officiis, ipsa, facere illum sapiente similique enim iure et, explicabo consectetur at. Commodi consequuntur, assumenda mollitia optio hic totam dicta recusandae nulla repellat maxime aspernatur eligendi, doloremque animi, quos est exercitationem expedita? Quasi laborum temporibus ea aperiam eos porro quaerat, quod aut odio nisi soluta.</p>
+    <a class="btn">Grab Now</a>
+  </div>
+  <img src="images/zxcv.png">
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><h3 class="logo">Breath Nature</h3><p>Fresh plants for modern homes.</p></div>
+    <div><p>Company</p><a>About</a><br><a>Careers</a></div>
+    <div><p>Support</p><a>Help</a><br><a>Contact</a></div>
+    <div><p>Social</p><a>Instagram</a><br><a>LinkedIn</a></div>
+  </div>
+  <div class="footer-credit">
+  Design by <strong>Muhammad Abbas</strong> / Frontend Developer
+</div>
+
+
+</footer>
+
+</div>
+</body>
+</html>
